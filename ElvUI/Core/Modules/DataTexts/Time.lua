@@ -116,9 +116,11 @@ local function GetInstanceImages(...)
 	end
 end
 
-local difficultyTag = { -- RNormal, Heroic
-	utf8sub(_G.PLAYER_DIFFICULTY1, 1, 1),	-- N
-	utf8sub(_G.PLAYER_DIFFICULTY2, 1, 1),	-- H
+local difficultyTag = {
+	utf8sub(_G.PLAYER_DIFFICULTY1, 1, 1),
+	utf8sub(_G.PLAYER_DIFFICULTY1, 1, 1),
+	utf8sub(_G.PLAYER_DIFFICULTY2, 1, 1),
+	utf8sub(_G.PLAYER_DIFFICULTY2, 1, 1),
 }
 
 local function sortFunc(a,b) return a[1] < b[1] end
@@ -166,7 +168,7 @@ local function OnEnter()
 			local isDungeon = difficulty == 2
 			if isRaid or isDungeon then
 				local sortName = name..difficulty
-				local difficultyLetter = difficultyTag[difficulty] or ''
+				local difficultyLetter = difficultyTag[isRaid and difficulty or (difficulty == 2 and 3 or 1)] or ''
 				local icon = GetInstanceIcon(i, name)
 				local buttonImg = icon and format('|T%s:20:20:0:0:96:96:0:64:0:64|t ', icon) or unknownIcon
 
