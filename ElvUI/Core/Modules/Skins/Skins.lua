@@ -613,6 +613,7 @@ function S:HandleButton(button, strip, isDecline, noStyle, createBackdrop, templ
 
 	if isDecline and button.Icon then
 		button.Icon:SetTexture(E.Media.Textures.Close)
+		button.Icon:SetTexCoord(0, 1, 0, 1)
 	end
 
 	if not noStyle then

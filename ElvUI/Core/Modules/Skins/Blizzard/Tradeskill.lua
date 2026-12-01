@@ -186,7 +186,11 @@ local function LoadSkin()
 	S:SetUIPanelWindowInfo(TradeSkillFrame, "width")
 	S:SetBackdropHitRect(TradeSkillFrame)
 
-	DetailScrollFrame.Background:SetVertexColor(0.8, 0.8, 0.8)
+	if E.private.skins.parchmentRemoverEnable then
+		DetailScrollFrame.Background:SetAlpha(0)
+	else
+		DetailScrollFrame.Background:SetVertexColor(0.8, 0.8, 0.8)
+	end
 
 	hooksecurefunc("TradeSkillFrame_Show", UpdateProfessionArt)
 	hooksecurefunc("TradeSkillFrame_ToggleMode", function()
@@ -282,7 +286,11 @@ local function LoadInspectRecipeSkin()
 	local SchematicForm = InspectRecipeFrame.SchematicForm
 	SchematicForm.NineSlice:Hide()
 	SchematicForm:CreateBackdrop("Transparent")
-	SchematicForm.Background:SetVertexColor(0.8, 0.8, 0.8)
+	if E.private.skins.parchmentRemoverEnable then
+		SchematicForm.Background:SetAlpha(0)
+	else
+		SchematicForm.Background:SetVertexColor(0.8, 0.8, 0.8)
+	end
 
 	S:HandleCheckBox(SchematicForm.TrackRecipeCheckbox)
 
