@@ -1588,7 +1588,7 @@ function S:HandleSirusScrollBar(scrollBar)
 
 	if scrollBar.Track and scrollBar.Track.Thumb and not scrollBar.GetThumbTexture then
 		local track = scrollBar.Track
-		track:StripTextures()
+		track:StripTextures(true)
 		track:CreateBackdrop("Transparent")
 		if track.backdrop then
 			track.backdrop:ClearAllPoints()
