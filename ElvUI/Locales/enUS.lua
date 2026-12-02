@@ -738,9 +738,9 @@ L["Displays the unit's percentage power without decimals"] = true
 L["Displays the unit's power as a percentage"] = true
 L["Displays the unit's special power as a deficit (Total Special Power - Current Special Power = -Deficit)"] = true
 L["Displays zzz, dead, ghost, offline"] = true
-L["ElvUI is five or more revisions out of date. You can download the newest version from https://github.com/Accidev-Addons/ElvUI-for-Sirus."] = true
-L["ElvUI is five or more revisions out of date. You can download the newest version from https://github.com/Accidev-Addons/ElvUI-for-Sirus/."] = true
-L["ElvUI is out of date. You can download the newest version from https://github.com/Accidev-Addons/ElvUI-for-Sirus."] = true
+L["ElvUI is five or more revisions out of date. You can download the newest version from https://github.com/InnK-Addons/ElvUI-for-Sirus."] = true
+L["ElvUI is five or more revisions out of date. You can download the newest version from https://github.com/InnK-Addons/ElvUI-for-Sirus/."] = true
+L["ElvUI is out of date. You can download the newest version from https://github.com/InnK-Addons/ElvUI-for-Sirus."] = true
 L["Energy Regen"] = true
 L["Enhancements"] = true
 L["Equipment Sets"] = true

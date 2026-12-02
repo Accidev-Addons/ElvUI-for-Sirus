@@ -285,14 +285,14 @@ E.Options.args.info.args.main.inline = true
 
 for index, data in next, {
 	{ key = 'discord',		name = L["Discord"],				url = 'https://discord.gg/CXtYebMBb' },
-	{ key = 'issues',		name = L["Ticket Tracker"],			url = 'https://github.com/Accidev-Addons/ElvUI-for-Sirus/issues' },
-	{ key = 'wiki',			name = L["Wiki"],					url = 'https://github.com/Accidev-Addons/ElvUI-for-Sirus/wiki' },
-	{ key = 'master',		name = L["Master Version"],			url = 'https://github.com/Accidev-Addons/ElvUI-for-Sirus/archive/refs/heads/main.zip' },
-	{ key = 'dev',			name = L["Development Version"],	url = 'https://github.com/Accidev-Addons/ElvUI-for-Sirus/archive/refs/heads/development.zip' },
-	{ key = 'changelog',	name = L["Changelog"],				url = 'https://github.com/Accidev-Addons/ElvUI-for-Sirus/blob/main/CHANGELOG.md' },
-	{ key = 'customTexts',	name = L["Custom Texts"],			url = 'https://github.com/Accidev-Addons/ElvUI-for-Sirus/wiki/custom-texts' },
-	{ key = 'paging',		name = L["Action Paging"],			url = 'https://github.com/Accidev-Addons/ElvUI-for-Sirus/wiki/paging' },
-	{ key = 'performance',	name = L["Performance"],			url = 'https://github.com/Accidev-Addons/ElvUI-for-Sirus/wiki/performance-optimization' },
+	{ key = 'issues',		name = L["Ticket Tracker"],			url = 'https://github.com/InnK-Addons/ElvUI-for-Sirus/issues' },
+	{ key = 'wiki',			name = L["Wiki"],					url = 'https://github.com/InnK-Addons/ElvUI-for-Sirus/wiki' },
+	{ key = 'master',		name = L["Master Version"],			url = 'https://github.com/InnK-Addons/ElvUI-for-Sirus/archive/refs/heads/main.zip' },
+	{ key = 'dev',			name = L["Development Version"],	url = 'https://github.com/InnK-Addons/ElvUI-for-Sirus/archive/refs/heads/development.zip' },
+	{ key = 'changelog',	name = L["Changelog"],				url = 'https://github.com/InnK-Addons/ElvUI-for-Sirus/blob/main/CHANGELOG.md' },
+	{ key = 'customTexts',	name = L["Custom Texts"],			url = 'https://github.com/InnK-Addons/ElvUI-for-Sirus/wiki/custom-texts' },
+	{ key = 'paging',		name = L["Action Paging"],			url = 'https://github.com/InnK-Addons/ElvUI-for-Sirus/wiki/paging' },
+	{ key = 'performance',	name = L["Performance"],			url = 'https://github.com/InnK-Addons/ElvUI-for-Sirus/wiki/performance-optimization' },
 } do
 	E.Options.args.info.args.main.args[data.key] = ACH:Input(data.name, nil, index, nil, 255, function() return data.url end)
 	E.Options.args.info.args.main.args[data.key].focusSelect = true

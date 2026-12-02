@@ -895,10 +895,10 @@ do
 		E.UserList[E:StripMyRealm(sender)] = msg
 
 		if msg and (msg > ver) and not E.recievedOutOfDateMessage then -- you're outdated D:
-			E:Print(L["ElvUI is out of date. You can download the newest version from https://github.com/Accidev-Addons/ElvUI-for-Sirus."])
+			E:Print(L["ElvUI is out of date. You can download the newest version from https://github.com/InnK-Addons/ElvUI-for-Sirus."])
 
 			if msg and ((msg - ver) >= 0.05) and not inCombat then
-				E.PopupDialogs.ELVUI_UPDATE_AVAILABLE.text = L["ElvUI is five or more revisions out of date. You can download the newest version from https://github.com/Accidev-Addons/ElvUI-for-Sirus."]..format('|n|nSender %s : Version %s', sender, E:FormatVersion(msg))
+				E.PopupDialogs.ELVUI_UPDATE_AVAILABLE.text = L["ElvUI is five or more revisions out of date. You can download the newest version from https://github.com/InnK-Addons/ElvUI-for-Sirus."]..format('|n|nSender %s : Version %s', sender, E:FormatVersion(msg))
 
 				E:StaticPopup_Show('ELVUI_UPDATE_AVAILABLE')
 			end
