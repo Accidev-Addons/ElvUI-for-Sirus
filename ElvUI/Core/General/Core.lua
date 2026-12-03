@@ -2074,6 +2074,19 @@ function E:Initialize()
 	E:UIScale()
 	E:LoadStaticPopups()
 
+	if not _G.EditModeManagerFrame then
+		local warn = CreateFrame('Frame', 'ElvUI_DFUIRequired', UIParent)
+		warn:SetFrameStrata('FULLSCREEN_DIALOG')
+		warn:SetPoint('CENTER', 0, 120)
+		warn:SetSize(720, 120)
+		warn:SetTemplate('Transparent')
+		local text = warn:CreateFontString(nil, 'OVERLAY')
+		text:FontTemplate(nil, 16, 'OUTLINE')
+		text:SetPoint('TOPLEFT', 12, -12)
+		text:SetPoint('BOTTOMRIGHT', -12, 12)
+		text:SetText('|cffff3333ElvUI for Sirus работает только с Dragonflight UI.|r\n\nВ лаунчере откройте Настройки -> Эксперт -> Канал патчей,\nвыберите «Dragonflight UI», обновите клиент и перезапустите игру.')
+	end
+
 	if E.OtherAddons.Tukui then
 		E:StaticPopup_Show('TUKUI_ELVUI_INCOMPATIBLE')
 	else
