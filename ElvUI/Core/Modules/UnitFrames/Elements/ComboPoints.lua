@@ -273,6 +273,12 @@ function UF:Configure_ComboPoints(frame)
 	end
 end
 
+local function ToggleIfChanged(frame, element)
+	if (not frame.CLASSBAR_SHOWN) ~= (not element:IsShown()) then
+		UF.ToggleResourceBar(element)
+	end
+end
+
 function UF:UpdateComboDisplay(event, unit)
 	if unit == "pet" then return end
 	if unit ~= "player" and (event == "UNIT_ENTERED_VEHICLE" or event == "UNIT_EXITING_VEHICLE") then return end
@@ -287,7 +293,7 @@ function UF:UpdateComboDisplay(event, unit)
 
 		if not inVehicle and E.myclass ~= "ROGUE" and (E.myclass ~= "DRUID" or (E.myclass == "DRUID" and GetShapeshiftForm() ~= 3)) then
 			element:Hide()
-			UF.ToggleResourceBar(element)
+			ToggleIfChanged(self, element)
 		else
 			local cp
 			if inVehicle then
@@ -299,7 +305,7 @@ function UF:UpdateComboDisplay(event, unit)
 			local custom_backdrop = UF.db.colors.customclasspowerbackdrop and UF.db.colors.classpower_backdrop
 			if cp == 0 and db.combobar.autoHide then
 				element:Hide()
-				UF.ToggleResourceBar(element)
+				ToggleIfChanged(self, element)
 			else
 				element:Show()
 				for i = 1, MAX_COMBO_POINTS do
@@ -316,11 +322,11 @@ function UF:UpdateComboDisplay(event, unit)
 						element[i].bg:SetVertexColor(r * 0.35, g * 0.35, b * 0.35)
 					end
 				end
-				UF.ToggleResourceBar(element)
+				ToggleIfChanged(self, element)
 			end
 		end
 	else
 		element:Hide()
-		UF.ToggleResourceBar(element)
+		ToggleIfChanged(self, element)
 	end
 end
