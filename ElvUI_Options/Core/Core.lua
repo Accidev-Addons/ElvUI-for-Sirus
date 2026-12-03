@@ -284,7 +284,7 @@ E.Options.args.info.args.main = ACH:Group(L["ELVUI_DESC"], nil, 5)
 E.Options.args.info.args.main.inline = true
 
 for index, data in next, {
-	{ key = 'discord',		name = L["Discord"],				url = 'https://discord.gg/CXtYebMBb' },
+	{ key = 'discord',		name = L["Discord"],				url = 'https://discord.gg/innk' },
 	{ key = 'issues',		name = L["Ticket Tracker"],			url = 'https://github.com/InnK-Addons/ElvUI-for-Sirus/issues' },
 	{ key = 'wiki',			name = L["Wiki"],					url = 'https://github.com/InnK-Addons/ElvUI-for-Sirus/wiki' },
 	{ key = 'master',		name = L["Master Version"],			url = 'https://github.com/InnK-Addons/ElvUI-for-Sirus/archive/refs/heads/main.zip' },

@@ -2211,7 +2211,7 @@ L["TEXT_FORMAT_DESC"] = [=[Строка для изменения вида те�
 Форматы цвета:
 |cff HEX [tag]|r
 |cffaaaaaa[name]|r
-Для отключения оставьте поле пустым, для дополнительной информации посетите https://discord.gg/CXtYebMBb]=]
+Для отключения оставьте поле пустым, для дополнительной информации посетите https://discord.gg/innk]=]
 L["Tank Target"] = "Цели танков"
 L["Target Scale"] = "Масштаб цели"
 L["Target units on mouse down rather than mouse up. \n\n|cffFF0000Warning: If you are using the addon 'Clique' you may have to adjust your clique settings when changing this."] = "Выделять при нажатии кнопки мыши, а не при ее отпускании.\n\n|cffFF0000Внимание: Если Вы используете аддон 'Clique', то Вы также должны изменить его настройки при изменении этой."

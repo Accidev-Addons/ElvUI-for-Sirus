@@ -2200,7 +2200,7 @@ Name Formats:
 "name:long" - Name restricted to 20 characters
 "name:short:translit" - Name restricted to 10 characters with transliteration
 
-To disable leave the field blank, if you need more information visit https://discord.gg/CXtYebMBb]=]
+To disable leave the field blank, if you need more information visit https://discord.gg/innk]=]
 L["Tank Target"] = true
 L["Target Scale"] = true
 L["Target units on mouse down rather than mouse up. \n\n|cffFF0000Warning: If you are using the addon 'Clique' you may have to adjust your clique settings when changing this."] = true
