@@ -850,6 +850,7 @@ L["Arena Rating"] = true
 L["BP"] = true
 L["Battle Pass"] = true
 L["Collect Completed Quests"] = true
+L["Daily quests were not collected: the quest bonus is saved for a weekly quest. Collect them in the Battle Pass window."] = true
 L["Dungeons and Raids"] = true
 L["Mini-games"] = true
 L["Other"] = true

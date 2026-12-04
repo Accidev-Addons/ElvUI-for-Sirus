@@ -70,6 +70,9 @@ local function CollectCompletedQuests()
 		if bestIndex then
 			C_BattlePass.CollectQuestReward(2, bestIndex)
 			MarkBonusUsed(bonusTimeLeft)
+		elseif C_BattlePass.GetNumQuests(2) > 0 then
+			E:Print(L["Daily quests were not collected: the quest bonus is saved for a weekly quest. Collect them in the Battle Pass window."])
+			return
 		end
 	end
 

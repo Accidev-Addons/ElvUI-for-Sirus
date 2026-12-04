@@ -97,6 +97,7 @@ V.skins = {
 		debug = true,
 		dressingroom = true,
 		dummycontrol = true,
+		editMode = true,
 		encounterjournal = true,
 		friends = true,
 		gbank = true,

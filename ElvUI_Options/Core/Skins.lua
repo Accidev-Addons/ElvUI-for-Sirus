@@ -62,6 +62,7 @@ local toggles = {
 	collections = L["Collections"],
 	customizations = L["Customizations"],
 	dummycontrol = L["Dummy Control"],
+	editMode = HUD_EDIT_MODE_TITLE,
 	encounterjournal = L["Encounter Journal"],
 	gbank = GUILD_BANK,
 	gmchat = GM_CHAT,

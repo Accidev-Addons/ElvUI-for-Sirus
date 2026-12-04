@@ -844,8 +844,17 @@ local function LoadSkin()
 			end
 
 			if frame.Container.RightContainer then
-				if frame.Container.RightContainer.BottomContainer then
-					frame.Container.RightContainer.BottomContainer:StripTextures()
+				local bottom = frame.Container.RightContainer.BottomContainer
+				if bottom then
+					bottom:StripTextures()
+					if bottom.Background then bottom.Background:SetAlpha(0) end
+					if bottom.Shadow then bottom.Shadow:SetAlpha(0) end
+					if bottom.BorderNineSlice then bottom.BorderNineSlice:SetAlpha(0) end
+					bottom:SetTemplate("Transparent")
+
+					local glow = bottom:CreateShadow(4, true)
+					glow:SetFrameLevel(bottom:GetFrameLevel())
+					glow:SetBackdropBorderColor(1, 0.82, 0, 0.9)
 				end
 				if frame.Container.RightContainer.CentralContainer then
 					frame.Container.RightContainer.CentralContainer:StripTextures(true)
@@ -990,6 +999,27 @@ local function LoadSkin()
 		end
 
 		S:HandleSirusTabs("ChallengesFrameTab", 4)
+
+		hooksecurefunc("ChallengesFrame_Update", function(self)
+			for _, icon in ipairs(self.DungeonIcons or {}) do
+				local level = icon.HighestLevel
+				if level then
+					if not icon.elvLevelHolder then
+						local holder = CreateFrame("Frame", nil, icon)
+						holder:SetTemplate("Transparent")
+						holder:Size(26, 18)
+						holder:Point("BOTTOM", icon, "BOTTOM", 0, 2)
+						holder:SetFrameLevel(icon:GetFrameLevel() + 2)
+						level:SetParent(holder)
+						level:ClearAllPoints()
+						level:Point("CENTER", holder, "CENTER", 1, 0)
+						level:FontTemplate(nil, 13, "OUTLINE")
+						icon.elvLevelHolder = holder
+					end
+					icon.elvLevelHolder:SetShown(level:IsShown())
+				end
+			end
+		end)
 
 		local function SkinAffixFrame(frame)
 			if not frame or frame.isSkinned then return end

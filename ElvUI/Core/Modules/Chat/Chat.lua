@@ -628,7 +628,7 @@ end
 
 local function colorizeLine(text, r, g, b)
 	local hexCode = E:RGBToHex(r, g, b)
-	return format('%s%s|r', hexCode, text)
+	return format('%s%s|r', hexCode, (gsub(text, '|r', '|r'..hexCode)))
 end
 
 

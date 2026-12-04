@@ -118,6 +118,17 @@ local function LoadSkin()
 		end
 		S:HandleEditBox(frame.NumKills)
 		S:HandleEditBox(frame.GoldPerKillsEditBox)
+		frame.GoldPerKillsEditBox.backdrop:Point("TOPLEFT", -4, 0)
+		frame.GoldPerKillsEditBox.backdrop:Point("BOTTOMRIGHT", 4, 0)
+
+		local name = frame:GetName()
+		for direction, key in next, { left = "NumKillsDecrementButton", right = "NumKillsIncrementButton" } do
+			local button = _G[name..key]
+			if button then
+				S:HandleNextPrevButton(button, direction)
+				button:Size(20)
+			end
+		end
 		S:HandleButton(frame.SetRewardButton)
 	end
 

@@ -47,6 +47,10 @@ local function LoadSkin()
 		S:HandleEditBox(frame.Link.URL)
 		frame.Link.URL:SetHeight(24)
 	end
+	if frame.Universal then
+		if frame.Universal.URL then S:HandleEditBox(frame.Universal.URL) end
+		if frame.Universal.Button then S:HandleButton(frame.Universal.Button) end
+	end
 
 	local function SkinCandidates()
 		for _, button in ipairs(scroll and scroll.buttons or {}) do

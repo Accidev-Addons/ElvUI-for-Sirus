@@ -23,6 +23,7 @@
 	<Script file="Debug.lua"/>
 	<Script file="DressingRoom.lua"/>
 	<Script file="DummyControl.lua"/>
+	<Script file="EditMode.lua"/>
 	<Script file="EncounterJournal.lua"/>
 	<Script file="Friends.lua"/>
 	<Script file="ReturningPlayerInvite.lua"/>

@@ -1575,6 +1575,13 @@ function S:HandleSirusSearchRow(searchBox, filterButton)
 		filterButton:StripTextures(true)
 		S:HandleButton(filterButton)
 
+		local reset = filterButton.ResetButton
+		if reset then
+			S:HandleCloseButton(reset)
+			reset:Size(16)
+			reset:SetHitRectInsets(0, 0, 0, 0)
+		end
+
 		local height = searchBox and searchBox:GetHeight()
 		if height and height > 0 then
 			filterButton:SetHeight(height)
@@ -1625,6 +1632,20 @@ function S:HandleSirusScrollBar(scrollBar)
 
 	if scrollBar.GetObjectType and scrollBar:GetObjectType() ~= "Slider" and scrollBar.GetThumb then
 		S:HandleScrollBar(scrollBar)
+		return
+	end
+
+	if scrollBar.GetOrientation and scrollBar:GetOrientation() == "HORIZONTAL" then
+		S:HandleScrollBar(scrollBar)
+
+		local name = scrollBar:GetName()
+		for direction, key in next, { left = "ScrollLeftButton", right = "ScrollRightButton" } do
+			local button = scrollBar[key] or (name and _G[name..key])
+			if button then
+				S:HandleNextPrevButton(button, direction)
+				button:Size(12)
+			end
+		end
 		return
 	end
 

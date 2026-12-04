@@ -1275,6 +1275,17 @@ function NP:NAME_PLATE_UNIT_REMOVED(_, unit)
 	end
 end
 
+function NP:PLAYER_GUILD_UPDATE(_, unit)
+	local plate = unit and NP.PlatesByUnit[unit]
+	if plate then
+		if plate.ElvUIFrame.unit == unit then
+			NP:Update_Title(plate.ElvUIFrame)
+		end
+	elseif not unit or unit == "player" then
+		NP:ForEachVisiblePlate("Update_Title")
+	end
+end
+
 function NP:PLAYER_TARGET_CHANGED()
 	hasTarget = UnitExists("target") and true or false
 
@@ -1520,6 +1531,7 @@ function NP:Initialize()
 	NP:RegisterEvent("PLAYER_TARGET_CHANGED")
 	NP:RegisterEvent("PLAYER_FOCUS_CHANGED")
 	NP:RegisterEvent("PLAYER_UPDATE_RESTING")
+	NP:RegisterEvent("PLAYER_GUILD_UPDATE")
 	NP:RegisterEvent("SPELL_UPDATE_COOLDOWN")
 	NP:RegisterEvent("RAID_TARGET_UPDATE")
 	NP:RegisterEvent("UPDATE_MOUSEOVER_UNIT")

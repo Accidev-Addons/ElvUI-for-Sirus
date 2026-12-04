@@ -171,81 +171,8 @@ local DEVELOPERS = {
 	E:TextGradient('Simpy but my name needs to be longer.', 0.18,1.00,0.49, 0.32,0.85,1.00, 0.55,0.38,0.85, 1.00,0.55,0.71, 1.00,0.68,0.32)
 }
 
-local TESTERS = {
-	'Affinity',
-	'Modarch',
-	'Tirain',
-	'Phima',
-	'Veiled',
-	'Alex',
-	E:TextGradient('Eltreum', 0.50, 0.70, 1, 0.67, 0.95, 1),
-	'|cFFAAD372Tsxy|r',
-	'|cFFff75ddFlamanis|r',
-	'|cFFb8bb26Thurin|r',
-	'Nidra',
-	'Kurhyus',
-	'Shrom',
-	'BuG',
-	'Kringel',
-	'|cFF08E8DEBotanica|r',
-	'Yachanay',
-	'Catok',
-	'Caedis',
-	'|cff00c0faBenik|r',
-	E:TextureString([[Interface\Icons\Spell_Nature_Bloodlust]], ':21:21:0:0:64:64:5:59:5:59')..' |cff006fdcRubgrsch|r',
-	'AcidWeb '..E:TextureString(E.Media.ChatLogos.Gem, ':21:21:0:0:64:64:5:59:5:59'),
-	E:TextureString([[Interface\Icons\Inv_Staff_30]], ':21:21:0:0:64:64:5:59:5:59')..' Loon - For being right',
-	E:TextureString([[Interface\Icons\Inv_Misc_Monsterclaw_04]], ':21:21:0:0:64:64:5:59:5:59')..' |cffFF7D0ABladesdruid|r - AKA SUPERBEAR',
-}
-
-local DONATORS = {
-	'Dandruff',
-	'Tobur/Tarilya',
-	'Netu',
-	'Alluren',
-	'Thorgnir',
-	'Emalal',
-	'Bendmeova',
-	'Curl',
-	'Zarac',
-	'Emmo',
-	'Oz',
-	'Hawké',
-	'Aynya',
-	'Tahira',
-	'Karsten Lumbye Thomsen',
-	'Thomas B. aka Pitschiqüü',
-	'Sea Garnet',
-	'Paul Storry',
-	'Azagar',
-	'Archury',
-	'Donhorn',
-	'Woodson Harmon',
-	'Phoenyx',
-	'Feat',
-	'Konungr',
-	'Leyrin',
-	'Dragonsys',
-	'Tkalec',
-	'Paavi',
-	'Giorgio',
-	'Bearscantank',
-	'Eidolic',
-	'Cosmo',
-	'Adorno',
-	'Domoaligato',
-	'Smorg',
-	'Pyrokee',
-	'Portable',
-	'Ithilyn'
-}
-
 local CREDITS_OVERRIDE = {
-	['Simpy but my name needs to be longer.'] = 'Simpy',
-	['Bladesdruid - AKA SUPERBEAR'] = 'Bladesdruid',
-	['Thomas B. aka Pitschiqüü'] = 'Pitschiqüü',
-	['Karsten Lumbye Thomsen'] = 'Karsten',
-	['Loon - For being right'] = 'Loon'
+	['Simpy but my name needs to be longer.'] = 'Simpy'
 }
 
 local function SortList(a, b)
@@ -259,15 +186,11 @@ local SIRUS_DEVELOPERS = {
 }
 
 sort(DEVELOPERS, SortList)
-sort(TESTERS, SortList)
-sort(DONATORS, SortList)
 
 local DEVELOPER_STRING = tconcat(DEVELOPERS, '|n')
 local SIRUS_STRING = tconcat(SIRUS_DEVELOPERS, '|n')
-local TESTER_STRING = tconcat(TESTERS, '|n')
-local DONATOR_STRING = tconcat(DONATORS, '|n')
 
-for _, names in next, { DEVELOPERS, TESTERS, DONATORS } do
+for _, names in next, { DEVELOPERS } do
 	for _, name in next, names do
 		local full = E:StripString(name)
 		local override = CREDITS_OVERRIDE[full]
@@ -310,14 +233,6 @@ E.Options.args.info.args.credits.args.coding.args.string = ACH:Description(DEVEL
 E.Options.args.info.args.credits.args.sirus = ACH:Group(L["Sirus Development:"], nil, 5)
 E.Options.args.info.args.credits.args.sirus.inline = true
 E.Options.args.info.args.credits.args.sirus.args.string = ACH:Description(SIRUS_STRING, 1, 'medium')
-
-E.Options.args.info.args.credits.args.testers = ACH:Group(L["Testing:"], nil, 8)
-E.Options.args.info.args.credits.args.testers.inline = true
-E.Options.args.info.args.credits.args.testers.args.string = ACH:Description(TESTER_STRING, 1, 'medium')
-
-E.Options.args.info.args.credits.args.donators = ACH:Group(L["Donations:"], nil, 9)
-E.Options.args.info.args.credits.args.donators.inline = true
-E.Options.args.info.args.credits.args.donators.args.string = ACH:Description(DONATOR_STRING, 1, 'medium')
 
 --Create Profiles Table
 E.Options.args.profiles = ACH:Group(L["Profiles"], nil, 4, 'tab')
