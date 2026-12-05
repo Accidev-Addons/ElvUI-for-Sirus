@@ -502,12 +502,15 @@ do
 		'ElvUI_DTBars2',
 		'ElvUI_Enhanced',
 		'ElvUI_EnhancedFriendsList',
-		'ElvUI_Extras',
-		'ElvUI_SwingBar'
+		'ElvUI_Extras'
 	}
 
 	for _, addon in next, alwaysDisable do
 		DisableAddOn(addon)
+	end
+
+	if (tonumber(GetAddOnMetadata('ElvUI_SwingBar', 'Version')) or 0) < 1.4 then
+		DisableAddOn('ElvUI_SwingBar')
 	end
 end
 

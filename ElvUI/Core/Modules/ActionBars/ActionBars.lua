@@ -63,11 +63,17 @@ AB.barDefaults = {
 }
 
 function AB:UpdateBar1Paging()
-	if AB.db.bar6.enabled then
-		AB.barDefaults.bar1.conditions = '[bonusbar:5] 11; [bar:3] 3; [bar:4] 4; [bar:5] 5; [bar:6] 6;'
-	else
-		AB.barDefaults.bar1.conditions = '[bonusbar:5] 11; [bar:2] 2; [bar:3] 3; [bar:4] 4; [bar:5] 5; [bar:6] 6;'
+	local conditions = '[bonusbar:5] 11;'
+	for page = 2, 6 do
+		if not AB.db['bar'..page].enabled then
+			conditions = format('%s [bar:%d] %d;', conditions, page, page)
+		end
 	end
+
+	local changed = conditions ~= AB.barDefaults.bar1.conditions
+	AB.barDefaults.bar1.conditions = conditions
+
+	return changed
 end
 
 AB.customExitButton = {
@@ -320,6 +326,10 @@ function AB:PositionAndSizeBar(barName)
 	end
 
 	E:SetMoverSnapOffset('ElvAB_'..bar.id, db.buttonSpacing * 0.5)
+
+	if bar.id > 1 and bar.id < 7 and AB:UpdateBar1Paging() then
+		AB:PositionAndSizeBar('bar1')
+	end
 end
 
 function AB:CreateBar(id)
@@ -765,10 +775,10 @@ function AB:SpellFlyout_Update()
 end
 
 function AB:BlizzardOptionsPanel_OnEvent()
-	_G.InterfaceOptionsActionBarsPanelBottomRightText:SetFormattedText(L["Remove Bar %d Action Page"], 2)
-	_G.InterfaceOptionsActionBarsPanelBottomLeftText:SetFormattedText(L["Remove Bar %d Action Page"], 3)
+	_G.InterfaceOptionsActionBarsPanelBottomRightText:SetFormattedText(L["Remove Bar %d Action Page"], 5)
+	_G.InterfaceOptionsActionBarsPanelBottomLeftText:SetFormattedText(L["Remove Bar %d Action Page"], 6)
 	_G.InterfaceOptionsActionBarsPanelRightTwoText:SetFormattedText(L["Remove Bar %d Action Page"], 4)
-	_G.InterfaceOptionsActionBarsPanelRightText:SetFormattedText(L["Remove Bar %d Action Page"], 5)
+	_G.InterfaceOptionsActionBarsPanelRightText:SetFormattedText(L["Remove Bar %d Action Page"], 3)
 
 	_G.InterfaceOptionsActionBarsPanelBottomRight:SetScript('OnEnter', nil)
 	_G.InterfaceOptionsActionBarsPanelBottomLeft:SetScript('OnEnter', nil)
@@ -1179,7 +1189,7 @@ do
 		for _, bar in pairs(AB.handledBars) do
 			for _, button in ipairs(bar.buttons) do
 				if button:IsShown() then
-					local action = tonumber(button:GetAttribute('action'))
+					local action = button._state_type == 'action' and button._state_action
 					if action and AB.db.handleOverlay then
 						local spellID = C_ActionBar.GetSpellID(action)
 						if spellID and IsSpellOverlayed(spellID) then

@@ -324,7 +324,6 @@ local function CreateBarOptions(num)
 
 	bar.args = CopyTable(SharedBarOptions)
 
-	bar.args.enabled.set = function(info, value) E.db.actionbar[barNumber][info[#info]] = value AB:PositionAndSizeBar(barNumber) if num == 6 then AB:UpdateBar1Paging() AB:PositionAndSizeBar('bar1') end end
 	bar.args.restorePosition.func = function() E:CopyTable(E.db.actionbar[barNumber], P.actionbar[barNumber]) E:ResetMovers('ElvAB_'..num) AB:PositionAndSizeBar(barNumber) end
 
 	bar.args.generalOptions.get = function(_, key) return E.db.actionbar[barNumber][key] end
